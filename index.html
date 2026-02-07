@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Level: Us</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Orbitron&family=Poppins&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#020617;font-family:Poppins;color:white;overflow:hidden}
+.neon{position:absolute;width:120%;height:120%;background:linear-gradient(120deg,rgba(255,0,0,.2),rgba(0,0,255,.3));animation:move 10s infinite alternate;z-index:-1}
+@keyframes move{from{transform:translateX(-80px)}to{transform:translateX(80px)}}
+.page{position:absolute;width:100%;height:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:5vw;transition:1s}
+.hidden{opacity:0;pointer-events:none;transform:scale(1.1)}
+.title{font-family:Orbitron;font-size:clamp(2rem,5vw,3.2rem);text-shadow:0 0 20px red,0 0 40px blue;margin-bottom:20px}
+.text{font-size:clamp(1rem,3.5vw,1.3rem);line-height:1.8;max-width:90%}
+button{margin:10px;padding:14px 40px;border:none;border-radius:40px;background:linear-gradient(45deg,red,blue);color:white;font-size:clamp(1rem,3vw,1.2rem);cursor:pointer;box-shadow:0 0 20px red}
+.hud{position:absolute;top:15px;width:90%;display:flex;justify-content:space-between;font-family:Orbitron;font-size:clamp(1.4rem,4vw,2.4rem)}
+.progress{position:absolute;bottom:20px;width:80%;height:6px;background:#111;border-radius:5px;overflow:hidden}
+.bar{height:100%;background:linear-gradient(90deg,red,blue);transition:1s}
+.polaroids{display:flex;gap:5vw;flex-wrap:wrap;justify-content:center;margin-top:20px}
+.polaroid{background:white;padding:10px;box-shadow:0 0 30px white;animation:float 5s infinite ease-in-out}
+.polaroid img{width:clamp(150px,35vw,240px);height:clamp(200px,45vw,300px);object-fit:cover}
+@keyframes float{0%{transform:translateY(0)}50%{transform:translateY(-20px)}100%{transform:translateY(0)}}
+.nav{margin-top:25px;display:flex;gap:20px;flex-wrap:wrap;justify-content:center}
+</style>
+</head>
+
+<body>
+
+<audio autoplay loop>
+<source src="https://dl.sndup.net/j8t4/Linkin%20Park%20-%20My%20December.mp3" type="audio/mpeg">
+</audio>
+
+<div class="neon"></div>
+
+<div class="hud">
+<div>🎮 Player 1</div>
+<div>💻 Player 2</div>
+</div>
+
+<div class="progress"><div class="bar" id="bar"></div></div>
+
+<!-- HOME -->
+<div class="page" id="p1">
+<div class="title">Will you be mine till the very last?</div>
+<button onclick="go(2,20)">Yes</button>
+<button onclick="go(2,20)">I don’t think I have an option</button>
+</div>
+
+<!-- LEVEL 1 -->
+<div class="page hidden" id="p2">
+<div class="title">LEVEL 1 – How We Met</div>
+<div class="text">
+We met in the office, when I walked in as an intern  
+and you were already part of that world.  
+I didn’t know then, but something about you felt safe.  
+Like a story was quietly beginning.  
+And I was already curious about you.
+</div>
+<div class="nav">
+<button onclick="go(1,0)">Back</button>
+<button onclick="go(3,40)">Next Level</button>
+</div>
+</div>
+
+<!-- LEVEL 2 -->
+<div class="page hidden" id="p3">
+<div class="title">LEVEL 2 – First Date</div>
+<div class="text">
+We went to AM PM café.  
+I still remember sitting beside you in the car,  
+my heart racing when I made the first move.  
+You were shy to even hold my hand.  
+And somehow that made it even cuter.
+</div>
+<div class="nav">
+<button onclick="go(2,20)">Back</button>
+<button onclick="go(4,60)">Next Level</button>
+</div>
+</div>
+
+<!-- LEVEL 3 -->
+<div class="page hidden" id="p4">
+<div class="title">LEVEL 3 – The Day I Fell</div>
+<div class="text">
+My first day in office, in the meeting room,  
+you were clean-shaved, in a white shirt and blue pants.  
+You looked so soft, so confident, so you.  
+That was the day I truly fell for you.  
+And I never looked back.
+</div>
+<div class="nav">
+<button onclick="go(3,40)">Back</button>
+<button onclick="go(5,80)">Next Level</button>
+</div>
+</div>
+
+<!-- LEVEL 4 -->
+<div class="page hidden" id="p5">
+<div class="title">LEVEL 4 – You</div>
+<div class="text">
+You make me smile.  
+You make me laugh.  
+You make me happy-cry.  
+You make me feel seen, loved, and protected.  
+You care for me like no one else ever has.
+</div>
+<div class="nav">
+<button onclick="go(4,60)">Back</button>
+<button onclick="go(6,100)">Final Boss</button>
+</div>
+</div>
+
+<!-- FINAL BOSS -->
+<div class="page hidden" id="p6">
+<div class="title">FINAL BOSS</div>
+<div class="text">
+There is so much more left for us to experience.  
+So many memories yet to be made.  
+So many laughs, fights, hugs, and quiet moments.  
+And I can’t wait to see where life takes us — together.
+</div>
+<div class="nav">
+<button onclick="go(5,80)">Back</button>
+<button onclick="go(7,100)">Proceed</button>
+</div>
+</div>
+
+<!-- POLAROIDS -->
+<div class="page hidden" id="p7">
+<div class="title">Our Memories</div>
+<div class="polaroids">
+<div class="polaroid"><img src="photo1.jpg"></div>
+<div class="polaroid"><img src="photo2.jpg"></div>
+<div class="polaroid"><img src="photo3.jpg"></div>
+</div>
+<div class="text" style="margin-top:30px">unforgivable perfect moments with you &lt;3</div>
+<div class="nav">
+<button onclick="go(6,100)">Back</button>
+<button onclick="go(8,100)">End Game</button>
+</div>
+</div>
+
+<!-- END -->
+<div class="page hidden" id="p8">
+<div class="title">End Game</div>
+<div class="text">
+I hate being apart but you make everyday bearable.  
+You are the sunshine I need  
+and the medicine I eat hehe.  
+I love you so much, my Adi 💙
+</div>
+</div>
+
+<script>
+function go(n,p){
+document.querySelectorAll('.page').forEach(x=>x.classList.add('hidden'));
+document.getElementById('p'+n).classList.remove('hidden');
+document.getElementById('bar').style.width=p+"%";
+}
+</script>
+
+</body>
+</html>
